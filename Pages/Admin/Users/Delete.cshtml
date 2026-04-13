@@ -1,0 +1,15 @@
+@page "/Admin/Users/Delete/{id}"
+@model ktadmi.Pages.Admin.Users.DeleteModel
+@{
+    ViewData["Title"] = "Удаление пользователя";
+}
+
+<h1>Удалить пользователя?</h1>
+
+<p>Email: <strong>@Model.Email</strong></p>
+
+<form method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a class="btn btn-link" asp-page="Index">Отмена</a>
+</form>

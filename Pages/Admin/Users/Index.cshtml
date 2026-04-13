@@ -1,0 +1,39 @@
+@page "/Admin/Users"
+@model ktadmi.Pages.Admin.Users.IndexModel
+@{
+    ViewData["Title"] = "Пользователи";
+}
+
+<h1>Пользователи</h1>
+
+@if (TempData["Error"] is string err)
+{
+    <div class="alert alert-warning">@err</div>
+}
+
+<p>
+    <a class="btn btn-primary" asp-page="Create">Добавить пользователя</a>
+</p>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Роли</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var u in Model.Users)
+    {
+        <tr>
+            <td>@u.Email</td>
+            <td>@u.Roles</td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-outline-secondary" asp-page="Edit" asp-route-id="@u.Id">Изменить</a>
+                <a class="btn btn-sm btn-outline-danger" asp-page="Delete" asp-route-id="@u.Id">Удалить</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

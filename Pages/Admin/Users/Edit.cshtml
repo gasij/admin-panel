@@ -1,0 +1,54 @@
+@page "/Admin/Users/Edit/{id}"
+@model ktadmi.Pages.Admin.Users.EditModel
+@{
+    ViewData["Title"] = "Редактирование пользователя";
+}
+
+<h1>Редактирование</h1>
+
+<form method="post" class="mt-3" style="max-width: 480px;">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Form.Email" class="form-label"></label>
+        <input asp-for="Form.Email" class="form-control" autocomplete="off" />
+        <span asp-validation-for="Form.Email" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Form.NewPassword" class="form-label"></label>
+        <input asp-for="Form.NewPassword" class="form-control" autocomplete="new-password" />
+        <span asp-validation-for="Form.NewPassword" class="text-danger"></span>
+        <div class="form-text">Оставьте пустым, если менять пароль не нужно.</div>
+    </div>
+
+    <div class="mb-3">
+        <span class="form-label d-block">Роли</span>
+        @foreach (var role in Model.AllRoles)
+        {
+            var name = role.Name ?? "";
+            var lockAdminForSelf = Model.IsEditingSelf && name == IdentitySeed.AdminRole;
+            <div class="form-check">
+                @if (lockAdminForSelf)
+                {
+                    <input type="hidden" name="Form.SelectedRoles" value="@name" />
+                    <input class="form-check-input" type="checkbox" checked="checked" disabled id="role_@role.Id" />
+                    <label class="form-check-label" for="role_@role.Id">@name <span class="text-muted small">(нельзя снять с себя)</span></label>
+                }
+                else
+                {
+                    <input class="form-check-input" type="checkbox" name="Form.SelectedRoles" value="@name" id="role_@role.Id"
+                           @(Model.Form.SelectedRoles.Contains(name) ? "checked" : null) />
+                    <label class="form-check-label" for="role_@role.Id">@name</label>
+                }
+            </div>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a class="btn btn-link" asp-page="Index">Отмена</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

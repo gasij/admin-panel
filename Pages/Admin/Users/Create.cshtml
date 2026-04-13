@@ -1,0 +1,47 @@
+@page "/Admin/Users/Create"
+@model ktadmi.Pages.Admin.Users.CreateModel
+@{
+    ViewData["Title"] = "Новый пользователь";
+}
+
+<h1>Новый пользователь</h1>
+
+<form method="post" class="mt-3" style="max-width: 480px;">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Form.Email" class="form-label"></label>
+        <input asp-for="Form.Email" class="form-control" autocomplete="off" />
+        <span asp-validation-for="Form.Email" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Form.Password" class="form-label"></label>
+        <input asp-for="Form.Password" class="form-control" autocomplete="new-password" />
+        <span asp-validation-for="Form.Password" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Form.ConfirmPassword" class="form-label"></label>
+        <input asp-for="Form.ConfirmPassword" class="form-control" autocomplete="new-password" />
+        <span asp-validation-for="Form.ConfirmPassword" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <span class="form-label d-block">Роли</span>
+        @foreach (var role in Model.AllRoles)
+        {
+            var name = role.Name ?? "";
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="Form.SelectedRoles" value="@name" id="role_@role.Id"
+                       @(Model.Form.SelectedRoles.Contains(name) ? "checked" : null) />
+                <label class="form-check-label" for="role_@role.Id">@name</label>
+            </div>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Создать</button>
+    <a class="btn btn-link" asp-page="Index">Отмена</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
